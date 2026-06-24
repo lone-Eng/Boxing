@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ 电炮大乱斗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== 主应用容器 ===== -->
+    <div id="app">
+
+        <!-- 顶部栏 -->
+        <div id="header">
+            <div id="game-title">⚡ 电炮大乱斗</div>
+            <div id="game-phase">⏳ 准备开始</div>
+            <div id="round-info">第 <span id="round-num">0</span> 回合</div>
+        </div>
+
+        <!-- 擂台（玩家卡片由 JS 动态渲染） -->
+        <div id="arena"></div>
+
+        <!-- 底部操作台 -->
+        <div id="controls">
+            <!-- 出拳按钮 -->
+            <div id="gesture-buttons">
+                <button class="gesture-btn" data-gesture="scissors">
+                    ✌️<span class="label">剪刀</span>
+                </button>
+                <button class="gesture-btn" data-gesture="rock">
+                    ✊<span class="label">石头</span>
+                </button>
+                <button class="gesture-btn" data-gesture="paper">
+                    ✋<span class="label">布</span>
+                </button>
+            </div>
+
+            <!-- 行动面板（由JS动态填充） -->
+            <div id="action-panel">
+                <div id="action-list">
+                    <div class="section-title">⚔️ 选择动作 (消耗 1 AP)</div>
+                </div>
+                <div id="target-list">
+                    <div class="section-title">🎯 选择目标</div>
+                    <div class="target-grid" id="target-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右下角重置按钮 -->
+        <button id="reset-btn" title="重新开始游戏">🔄</button>
+    </div>
+
+    <!-- 日志侧边栏 -->
+    <div id="log-sidebar">
+        <div class="log-title">📜 战报</div>
+        <div id="log-content">
+            <div class="log-entry log-system">⚡ 游戏已启动！</div>
+        </div>
+    </div>
+
+    <!-- 特效容器 -->
+    <div id="fx-container"></div>
+
+    <!-- 开局设置面板 -->
+    <div id="setup-overlay" class="show">
+        <div id="setup-box">
+            <h2>⚡ 电炮大乱斗</h2>
+            <div class="setup-sub">游戏设置</div>
+
+            <div class="setup-section">
+                <div class="setup-label">❤️ 初始血量（所有玩家相同）</div>
+                <div class="setup-options" id="hp-options">
+                    <button class="setup-opt active" data-hp="20">20</button>
+                    <button class="setup-opt" data-hp="15">15</button>
+                    <button class="setup-opt" data-hp="25">25</button>
+                    <button class="setup-opt" data-hp="30">30</button>
+                    <button class="setup-opt" data-hp="10">10</button>
+                    <input type="number" class="setup-opt setup-input" id="hp-custom"
+                           min="5" max="200" value="20" placeholder="自定义"
+                           title="输入 5~200 之间的数值">
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <div class="setup-label">🤖 电脑数量</div>
+                <div class="setup-options" id="ai-options">
+                    <button class="setup-opt active" data-ai="2">2 个电脑</button>
+                    <button class="setup-opt" data-ai="1">1 个电脑</button>
+                    <button class="setup-opt" data-ai="3">3 个电脑</button>
+                </div>
+            </div>
+
+            <div class="setup-preview" id="setup-preview">
+                共 <strong>3</strong> 名玩家 · 初始 <strong>20</strong> HP
+            </div>
+
+            <button class="btn-primary" id="setup-start-btn">🚀 开始游戏</button>
+        </div>
+    </div>
+
+    <!-- 结算模态框 -->
+    <div id="modal-overlay">
+        <div id="modal-box">
+            <h2 id="modal-title">🏆 本局结束</h2>
+            <div class="sub" id="modal-sub">精彩的对决！</div>
+            <div id="modal-stats"></div>
+            <button class="btn-primary" id="modal-next-btn">🚀 下一局</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
